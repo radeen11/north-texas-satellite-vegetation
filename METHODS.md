@@ -1,7 +1,7 @@
 # Methods and quality notes
 
 ## Data provenance
-The attached notebook queried the Google Earth Engine collection `LANDSAT/LC08/C02/T1_L2`. Source: https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2
+The notebook queries the Google Earth Engine collection `LANDSAT/LC08/C02/T1_L2`. Source: https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2
 
 Two seasonal filters: `[2016-06-01, 2016-09-01)` and `[2025-06-01, 2025-09-01)`. The original notebook reported 11 intersecting scenes in each seasonal collection. These are **scenes**, not the number of valid observations for each pixel.
 
@@ -25,6 +25,7 @@ The included CSV sums to 59,588.35 ha and percentages sum to 100%. The notebook 
 - Threshold ±0.10 was selected for exploration; sensitivity to thresholds should be tested.
 - QA_PIXEL bit masking is a basic cloud filter; extra saturation (`QA_RADSAT`), aerosol, and water-specific checks could improve reliability.
 - 30 m pixels contain mixed surfaces and can obscure small changes.
+- The NDVI ratio uses the scaled red and near-infrared bands directly. The original workflow does not apply a separate reflectance plausibility mask or test sensitivity to near-zero denominators.
 - Landsat scene dates, collection revision, valid-pixel counts, and per-pixel sample distributions were not retained in a machine-readable manifest in the supplied notebook.
 - No weather normalization, field verification, ground-truth accuracy assessment, statistical significance testing, or causal inference was conducted.
 
