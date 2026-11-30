@@ -29,10 +29,12 @@ The categories partition the **valid paired area**. The 0.10 threshold is **expl
 
 ## Reproduce
 
-1. Open [`notebooks/North_Texas_Vegetation_Change.ipynb`](notebooks/North_Texas_Vegetation_Change.ipynb) in [Google Colab](https://colab.research.google.com/).
-2. Enable [Google Earth Engine](https://developers.google.com/earth-engine/guides/access) for your own Google Cloud project, and replace `radeen-2026` in the first notebook cell with its project ID.
-3. Run the notebook top-to-bottom. It downloads new figure outputs from Earth Engine's imagery endpoints and writes the results CSV.
-4. Dependencies are listed in [`requirements.txt`](requirements.txt). Colab may already supply some packages. Google Earth Engine authorization and internet access are required.
+1. Register a Google Cloud project for [Google Earth Engine access](https://developers.google.com/earth-engine/guides/access).
+2. In Colab, use **File → Open notebook → GitHub**, paste this repository URL, and select [the notebook](notebooks/North_Texas_Vegetation_Change.ipynb). For local Jupyter, install the listed packages with `python -m pip install -r requirements.txt` and open the same notebook.
+3. Run the cells in order. Enter your Cloud project ID when prompted (or set `EE_PROJECT` before launching Jupyter), and complete the Earth Engine sign-in. Internet access is required.
+4. Find the three rerun PNGs in `output/figures/` and the CSV in `output/results/`, relative to the notebook's working directory.
+
+The table above reports the original run. See [Methods and quality notes](METHODS.md) for the checks performed and limitations.
 
 The notebook uses `LANDSAT/LC08/C02/T1_L2` with the study rectangle:
 **longitude −96.85 to −96.60, latitude 32.90 to 33.13 (WGS84)**.
